@@ -60,9 +60,9 @@ def add_live_item_picks(text):
         for heading, description, link in products
     )
     picks = '<section aria-labelledby="live-picks-heading"><h2 id="live-picks-heading">用途別に選べる推し活グッズ</h2>' + cards + '</section>'
-    marker = '<nav class="edit-toc"'
+    marker = '<section class="edit-sources">'
     if marker not in text:
-        raise ValueError('Missing table of contents on live item picks')
+        raise ValueError('Missing sources section on live item picks')
     return text.replace(marker, picks + marker, 1)
 
 
