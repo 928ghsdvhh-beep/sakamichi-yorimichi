@@ -83,6 +83,7 @@ def apply(out):
                 quick = ('<p><strong>当日準備を先に確認：</strong> '
                          '<a href="#part-4">電子チケットと本人確認</a> ／ '
                          '<a href="#part-5">冬の持ち物</a> ／ '
+                         '<a href="#aichi-goods-pickup">愛知のグッズ会場受取</a> ／ '
                          '<a href="#live-binoculars">双眼鏡が必要か確認</a></p>')
                 text = text.replace(nav, quick + nav, 1)
                 purchase = ('<section class="callout" id="live-binoculars">'
