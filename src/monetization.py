@@ -76,7 +76,26 @@ def apply(out):
         rel=path.relative_to(out).as_posix()
         if rel in KENKO_PAGES:
             purchase = '<section class="callout"><h2>ケンコー8倍・ブラックをAmazonで確認</h2><p>ウルトラビューH 8×21DH FMC-MATBK。価格・在庫はAmazonでご確認ください。</p>' + KENKO_LINK + '</section>'
-            if rel == 'notes/live-items-picks.html':
+            if rel == 'notes/hinatazaka-live-first.html':
+                nav = '<nav class="edit-toc"'
+                if text.count(nav) != 1:
+                    raise ValueError('Missing or duplicate contents navigation: ' + rel)
+                quick = ('<p><strong>当日準備を先に確認：</strong> '
+                         '<a href="#part-4">電子チケットと本人確認</a> ／ '
+                         '<a href="#part-5">冬の持ち物</a> ／ '
+                         '<a href="#live-binoculars">双眼鏡が必要か確認</a></p>')
+                text = text.replace(nav, quick + nav, 1)
+                purchase = ('<section class="callout" id="live-binoculars">'
+                            '<h2>双眼鏡は必要？ 遠い席で表情を見たい人向け</h2>'
+                            '<p>ステージ全体を楽しむなら、無理に買い足す必要はありません。'
+                            '表情も見たい人が荷物を軽くしたいなら、ケンコーの8倍・190gのモデルが比較候補です。'
+                            '会場指定の持ち物ではありません。</p>'
+                            '<p>ウルトラビューH 8×21DH FMC-MATBK。'
+                            '購入前に型番・到着予定日を確認してください。</p>'
+                            + '<p><small>広告：Amazon</small><br>' + KENKO_LINK + '</p>'
+                            + '</section>')
+                text = insert_purchase(text, purchase)
+            elif rel == 'notes/live-items-picks.html':
                 text = add_live_item_picks(text)
             elif rel == 'notes/live-kit.html':
                 pattern = r'<div class="callout">(?:(?!</div>).)*href="/tools/kenko-8x21\.html"(?:(?!</div>).)*</div>'
