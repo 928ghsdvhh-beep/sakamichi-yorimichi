@@ -39,6 +39,10 @@ a('events-2026-2027','イベント','坂道イベント情報｜2026年11月以�
 ('乃木坂46の日本武道館公演｜入場時の本人確認',
  p('12月16日の「6期生全国ツアー2026 FINAL!」、17日・18日の「43rdSGアンダーライブ」、19日の「大感謝祭2026」では、来場者全員に本人確認と手荷物検査、金属探知機による検査があります。公式案内に記載された顔写真付き身分証を持参し、時間に余裕を持って来場しましょう。')
  +p('<a href="https://sp.nogizaka46.com/p/news/102493">使える身分証・入場時の注意事項</a> ／ '+link('goods-20261116','武道館のグッズ販売時間'))),
+('乃木坂46が「IDOL RUNWAY COLLECTION 2027」に出演',
+ p('「CREATEs presents IDOL RUNWAY COLLECTION 2027 SPRING/SUMMER Supported by TGC」は、2027年3月7日（日）に国立代々木競技場 第一体育館で開催。11:00開場、12:00開演、16:00終了予定です。')
+ +p('YOAKE SPACE会員向けの抽選先行は2026年12月14日（月）17:00〜31日（木）23:59。一般指定席は8,000円（税込）です。')
+ +p('<a href="https://idolrunwaycollection.jp/">イベント公式サイト・チケット受付</a> ／ <a href="https://sp.nogizaka46.com/p/news/102498">乃木坂46の出演発表</a>')),
 ('ライブ日程・会場',table(['グループ／公演','日程・会場','準備記事・公式案内'],[
  ('櫻坂46「田村保乃 卒業コンサート」','2027年1月28日（木）・29日（金）／国立代々木競技場 第一体育館','<a href="https://sakurazaka46.com/s/s46/page/ht_graduation_concert" target="_blank" rel="noopener noreferrer">公式特設・チケット案内 ↗</a>'),
  ('日向坂46／ひなくり2026','兵庫11月21～23日、東京12月9～11日、愛知12月22～24日',link('hinatazaka-live-first','会場・限定グッズ')),
@@ -228,6 +232,13 @@ S.update({
 'plus_new':('PLUS公式：ito/oshi第3弾','https://rss-alias.plus.co.jp/news/202610/508o929xx0u0/')})
 S.update({'sakura_goods_1130':('櫻坂46公式：愛MUST BEグッズ通販開始','https://sakurazaka46.com/s/s46/news/detail/G00248'),'nogi_goods_1130':('乃木坂46公式：6期生ツアーグッズ2次販売','https://www.nogizaka46shop.com/information/1048')})
 _new=a('goods-20261116','最新情報','坂道グッズ新着｜乃木坂46の日本武道館公演・櫻坂46 BACKS LIVE!!の会場販売','乃木坂46の2027年カレンダー2次販売・生誕記念グッズと、日向坂46「アーカイブ」の限定生写真特典を紹介。','12月16日〜19日の乃木坂46日本武道館公演と、15日・16日の櫻坂46 BACKS LIVE!!のグッズ販売時間や購入条件をまとめました。',[
+('日向坂46「イチャイチャ虫」リアルミーグリ京都会場のグッズ販売',
+ p('12月19日（土）11:00〜17:30、京都パルスプラザ 第二展示場で販売予定です。一部の「ひなくり2026」グッズと森本茉莉考案グッズも並びます。')
+ +p('スマホで購入希望リストを作り、売場でバーコードを提示して支払います。QRコードは当日公開されます。売場で直接注文することもできます。商品一覧は公式案内をご覧ください。')
+ +p('<a href="https://www.hinatazaka46.com/s/official/news/detail/G00252?ima=0000">日向坂46公式の商品一覧・会場販売案内</a>')),
+('櫻坂46「16th Single BACKS LIVE!!」記念サクコレくじ',
+ p('12月21日（月）23:59まで。サクコレの「レギュラー」を1回引くごとに、くじ券1枚と1マイルが付与されます。くじではBACKSメンバーの直筆サイン入りTシャツが当たります。')
+ +p('<a href="https://sakurazaka46.com/s/s46/group/detail/F02517?ima=0000">櫻坂46公式の参加案内</a>')),
 ('乃木坂46の日本武道館公演｜グッズ会場販売',
  p('販売場所は日本武道館の北口階段下・中道場。各日13:00に販売を開始し、終演後に待機列がなくなり次第終了します。')
  +table(['販売日（2026年）','公演・公式グッズ案内'],[
@@ -273,8 +284,8 @@ _new=a('goods-20261116','最新情報','坂道グッズ新着｜乃木坂46の�
 ],
 ['sakura_new','hina_new','nogi_new','plus_new','sakura_goods_1130','nogi_goods_1130'],['photo-storage','live-kit','buying-check'])
 for article in (_new, next(x for x in ARTICLES if x['slug']=='events-2026-2027')):
- article.update(date='2026年12月12日', iso='2026-12-12')
-_new.update(date='2026年12月13日', iso='2026-12-13', desc='乃木坂46の日本武道館公演でのグッズ販売とCD・Blu-ray・DVDの会場購入特典、櫻坂46 BACKS LIVE!!の物販を紹介。')
+ article.update(date='2026年12月14日', iso='2026-12-14')
+_new.update(desc='日向坂46リアルミーグリ京都会場の物販、櫻坂46 BACKS LIVE!!記念サクコレくじ、乃木坂46の日本武道館公演の公式グッズを紹介。')
 ARTICLES.insert(0,_new)
 
 def render(out,page):
