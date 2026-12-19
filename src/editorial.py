@@ -116,6 +116,10 @@ a('events-2026-2027','イベント','坂道イベント情報｜2026年11月以�
  p('12月26日（土）、Kanadevia Hallで18:00開場、19:00開演。会員限定の先着販売は12月17日（木）12:00〜24日（木）23:59で、予定枚数に達し次第終了します。')
  +p('イオンカード（櫻坂46）またはイオン銀行キャッシュ＋デビット会員本人がAEON Payアプリから申し込めます。同行者は非会員でも参加できます。全席指定と親子・女性エリアは各9,500円、見切れ席は7,900円（いずれも税込・ドリンク代込み）。')
  +p('<a href="https://sakurazaka46.com/s/s46/news/detail/E00718?ima=0000">公式の購入手順・入場条件</a>')),
+('櫻坂46「SAKURAZAKA46 Live，AEON CARD with YOU！Vol.6」配信チケット',
+ p('12月26日（土）のKanadevia Hall公演をStagecrowdで配信します。生配信は18:00開場、19:00開演。ライブ本編の後にアフター配信があり、12月27日（日）19:30からリピート配信も1回あります。')
+ +p('視聴チケットは対象カード会員限定で4,600円（税込・別途手数料）。販売は12月19日（土）12:00〜27日（日）19:30です。アフター配信のプレゼント抽選は26日（土）19:00までの購入が対象です。')
+ +p('<a href="https://sakurazaka46.com/s/s46/news/detail/E00719?ima=0000">櫻坂46公式の購入条件・視聴案内</a> ／ <a href="https://stagecrowd.live/sakurazaka46_aeoncard_vol6/">Stagecrowdで視聴券を購入</a>')),
 ('日向坂46「19th Single ひなた坂46 LIVE」',
  p('2027年2月15日（月）・16日（火）、幕張イベントホールで開催。両日とも17:00開場、18:30開演です。全席指定と親子・女性エリアは各9,800円、Leminoスペシャルシートは15,800円（いずれも税込）。')
  +p('ファンクラブ抽選先行、Leminoスペシャルシート先行、Lemino日向坂46パック先行は12月17日（木）12:00〜22日（火）23:59。オフィシャル先行は12月27日（日）12:00〜2027年1月5日（火）23:59、ローソンチケット先行は1月9日（土）12:00〜18日（月）23:59。一般発売は1月30日（土）12:00からです。 <a href="https://www.hinatazaka46.com/s/official/news/detail/E00943">公式の先行受付・申込条件</a> ／ <a href="https://www.hinatazaka46.com/19thSG_hiraganalive/">公演特設サイト</a>')),
@@ -264,6 +268,9 @@ S.update({
 'plus_new':('PLUS公式：ito/oshi第3弾','https://rss-alias.plus.co.jp/news/202610/508o929xx0u0/')})
 S.update({'sakura_goods_1130':('櫻坂46公式：愛MUST BEグッズ通販開始','https://sakurazaka46.com/s/s46/news/detail/G00248'),'nogi_goods_1130':('乃木坂46公式：6期生ツアーグッズ2次販売','https://www.nogizaka46shop.com/information/1048')})
 _new=a('goods-20261116','最新情報','坂道グッズ新着｜乃木坂46の日本武道館公演・櫻坂46 BACKS LIVE!!の会場販売','乃木坂46の2027年カレンダー2次販売・生誕記念グッズと、日向坂46「アーカイブ」の限定生写真特典を紹介。','12月16日〜19日の乃木坂46日本武道館公演と、15日・16日の櫻坂46 BACKS LIVE!!のグッズ販売時間や購入条件をまとめました。',[
+('岡本姫奈1st写真集「運命のふりをして」の書店別購入特典',
+ p('2027年2月2日（火）発売予定。予価は2,970円（税込）です。書店別特典はB3ポスター3種とポストカード18種の計21種。通常版のほか、Sony Music Shop、セブンネットショッピング、楽天ブックスの限定カバー版があります。')
+ +p('<a href="https://sp.nogizaka46.com/p/news/102517">乃木坂46公式の書店別特典画像・購入先一覧</a>')),
 ('日向坂46 CAFE 2026の後期メニューと予約特典',
  p('新宿・愛知・大阪・原宿・福岡で開催中のコラボカフェが後期メニューを公開しました。後期に予約して来店すると、レシート風ステッカー全26種からランダムで1枚もらえます。来店日と空席は各店舗の予約ページでご確認ください。')
  +p('<a href="https://www.hinatazaka46.com/s/official/news/detail/G00253?ima=0000">公式の後期メニュー・特典</a> ／ <a href="https://spacetimes.co.jp/hinatazaka46_cafe2026/">カフェ公式の店舗一覧・予約</a>')),
@@ -325,10 +332,10 @@ for article in (_new, next(x for x in ARTICLES if x['slug']=='events-2026-2027')
  article.update(date='2026年12月14日', iso='2026-12-14')
 for article in ARTICLES:
  if article['slug'] == 'events-2026-2027':
-  article.update(date='2026年12月18日', iso='2026-12-18')
+  article.update(date='2026年12月19日', iso='2026-12-19')
  elif article['slug'] == 'hinatazaka-live-first':
   article.update(date='2026年12月15日', iso='2026-12-15')
-_new.update(date='2026年12月18日', iso='2026-12-18', desc='櫻坂46・日向坂46のリアルミーグリ京都会場の物販、櫻坂46 BACKS LIVE!!記念サクコレくじ、乃木坂46の日本武道館公演の公式グッズを紹介。')
+_new.update(date='2026年12月19日', iso='2026-12-19', desc='櫻坂46・日向坂46のリアルミーグリ京都会場の物販、櫻坂46 BACKS LIVE!!記念サクコレくじ、乃木坂46の日本武道館公演の公式グッズを紹介。')
 ARTICLES.insert(0,_new)
 
 def render(out,page):
