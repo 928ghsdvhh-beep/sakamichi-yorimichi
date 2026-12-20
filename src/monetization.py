@@ -6,15 +6,15 @@ from html import escape
 # User confirmed the product and requested the site Tracking ID moon12-22.
 KENKO_URL = 'https://www.amazon.co.jp/dp/B0HGLYNXFL/ref=cm_sw_r_as_gl_api_gl_i_4830MMZ81CJ0A54WRMM4?linkCode=ml1&tag=moon12-22&linkId=274ae2af9296babbc8b755b1f9d4ffeb'
 KENKO_PAGES = ('tools/kenko-8x21.html', 'notes/binoculars.html', 'notes/live-kit.html', 'notes/live-items-picks.html', 'notes/nogizaka-live-first.html', 'notes/sakurazaka-live-first.html', 'notes/hinatazaka-live-first.html', 'notes/sakura-6th-prep.html')
-KENKO_LINK = '<a class="outlink" href="' + escape(KENKO_URL, quote=True) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">商品レビューを見る</a>'
+KENKO_LINK = '<a class="outlink" href="' + escape(KENKO_URL, quote=True) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">Amazonで価格と在庫を見る ↗</a>'
 
 FAVLUV_URL = 'https://www.amazon.co.jp/dp/B0C6TDW8MG/ref=cm_sw_r_as_gl_api_gl_i_DGBV37TE9DJA1W1WMCQM?linkCode=ml1&tag=moon12-22&linkId=b5b541f62d892920eee801ee74cfa36d'
 FAVLUV_PAGES = ('tools/favluv-regular.html', 'notes/photo-storage.html', 'notes/photo-sleeves.html', 'notes/storage-picks.html', 'notes/keyaki-goods-care.html')
-FAVLUV_LINK = '<a class="outlink" href="' + escape(FAVLUV_URL, quote=True) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">商品レビューを見る</a>'
+FAVLUV_LINK = '<a class="outlink" href="' + escape(FAVLUV_URL, quote=True) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">Amazonで価格と在庫を見る ↗</a>'
 
 MINI_URL = 'https://www.amazon.co.jp/dp/B0C6TCY9LW/ref=cm_sw_r_as_gl_api_gl_i_HBAV60C5X5QCBZYQFF43?linkCode=ml1&tag=moon12-22&linkId=08df90a6641e7994b6e93e2fbe666f20'
-MINI_PAGES = ('tools/favluv-mini.html', 'notes/photo-storage.html', 'notes/photo-sleeves.html', 'notes/storage-picks.html')
-MINI_LINK = '<a class="outlink" href="' + escape(MINI_URL, quote=True) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">商品レビューを見る</a>'
+MINI_PAGES = ('tools/favluv-mini.html', 'notes/storage-picks.html')
+MINI_LINK = '<a class="outlink" href="' + escape(MINI_URL, quote=True) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">Amazonで価格と在庫を見る ↗</a>'
 
 def insert_purchase(text, purchase):
     marker = '<section class="edit-sources">'
@@ -135,4 +135,38 @@ def apply(out):
             year='2024' if '24.html' in rel else '2025'
             text=text.replace('乃木坂46 個別生写真ホルダー｜','乃木坂46 個別生写真ホルダー '+year+'年販売分｜')
             text=text.replace('<h1>個別生写真ホルダー</h1>','<h1>個別生写真ホルダー '+year+'年販売分</h1>')
-        path.write_text(text)
+        path.write_text(shopping_guide(text, rel))
+
+def shopping_guide(text, rel):
+    if rel == 'index.html':
+        nav = """<nav class="wrap" aria-label="用途別の買い物ガイド" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:22px auto">
+<a style="background:#f3edfc;color:#482973;padding:18px;border-radius:14px" href="/notes/binoculars.html"><strong>ライブで推しを追いたい</strong><br>8倍で見える範囲を距離別に見る →</a>
+<a style="background:#fff0f4;color:#71274d;padding:18px;border-radius:14px" href="/notes/photo-storage.html"><strong>生写真をきれいに残したい</strong><br>スリーブとファイルの選び方 →</a>
+<a style="background:#e7f5fc;color:#164767;padding:18px;border-radius:14px" href="/checklist.html"><strong>初めてのライブに備えたい</strong><br>持ち物をチェックする →</a></nav>"""
+        pos = text.find('</section>',text.find('<main'))
+        if pos >= 0:
+            text = text[:pos+10]+nav+text[pos+10:]
+    if rel in ('notes/photo-storage.html','notes/photo-sleeves.html'):
+        guide = """<section class="callout"><h2>生写真をスリーブごと入れるなら</h2>
+<p>たとえばスリーブ込みで幅91×高さ130mm、ポケット内寸が90×132mmなら、幅が1mm足りません。高さに余裕があっても、写真を曲げて入れるのは避けましょう。</p>
+<p><a href="/size-check.html">手元の写真とポケットの寸法を比べる →</a></p>
+<p>会報やチケットも一冊にまとめるなら、キングジムのファブラブ FL5210（黄色・6穴）が候補です。付属の通常タイプは3枚、カードタイプは2枚。生写真は通常タイプの内寸を確認してください。大量の写真を同じ大きさで並べるなら、写真専用の多面アルバムのほうが一覧しやすくなります。</p>
+<p><a href="https://www.kingjim.co.jp/sp/favluv/">キングジム公式で付属リフィルを見る</a></p><small>広告・ファブラブ レギュラー</small><br>""" + FAVLUV_LINK + '</section>'
+        text = re.sub(r'<section class="callout"><h2>ファブラブ レギュラー・黄色をAmazonで確認</h2>.*?</section>', '',text,flags=re.S)
+        text = after_intro(text,guide)
+    if rel == 'notes/binoculars.html':
+        guide = """<section class="callout"><h2>8倍の双眼鏡で、ステージのどこまで見える？</h2>
+<p>ケンコーのウルトラビューH 8×21DH FMC-MATBK（190g）を例にすると、50m先で一度に見える横幅は約5.6mです。中央のメンバーを追うときと、横に広がるフォーメーションを楽しむときで使い分けましょう。</p>
+<table style="width:100%;text-align:left"><thead><tr><th>対象までの距離</th><th>見える横幅の目安</th></tr></thead><tbody><tr><td>30m</td><td>約3.4m</td></tr><tr><td>50m</td><td>約5.6m</td></tr><tr><td>100m</td><td>約11.2m</td></tr></tbody></table>
+<p><small><a href="https://www.kenko-tokina.co.jp/optics/binoculars/compactd/uvh/8x21dh_fmc_matbk.html">メーカー公表値</a>の「1000m先で111.8m」から距離に比例させた概算です。同じ8倍でも機種で視野は変わります。顔の細部が見えるかは照明や手ブレにも左右されます。</small></p>
+<p>花道を移動する推しを追うなら、まず肉眼で見つけてから、そのまま目の前に双眼鏡を上げると探しやすくなります。演出全体を見たい時間が長ければ、購入を急ぐ必要はありません。</p><small>広告・ケンコー8倍 ブラック</small><br>""" + KENKO_LINK + '</section>'
+        text = re.sub(r'<section class="callout"><h2>ケンコー8倍・ブラックをAmazonで確認</h2>.*?</section>', '',text,flags=re.S)
+        text = after_intro(text,guide)
+    return text
+
+def after_intro(text, guide):
+    start = text.find('</h1>')
+    pos = text.find('</p>',start)
+    if start >= 0 and pos >= 0 and pos < text.find('<h2',start):
+        return text[:pos+4]+guide+text[pos+4:]
+    return text.replace('</h1>', '</h1>'+guide, 1)
