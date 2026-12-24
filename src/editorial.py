@@ -61,6 +61,9 @@ a('events-2026-2027','イベント','坂道イベント情報｜2026年11月以�
  +table(['部','開場','開始','入場受付終了（予定）'],[('第1部','11:10','11:30','12:10'),('第2部','12:40','13:00','13:40'),('第3部','14:10','14:30','15:10'),('第4部','15:40','16:00','16:40')])
  +p('公式グッズは第2展示場で11:00〜17:00に販売予定です。物販とフリーエリアは当選していない方も利用できます。')
  +p('<a href="https://sp.nogizaka46.com/p/news/102527">乃木坂46公式のレーン一覧・参加方法</a>')),
+('乃木坂工事延長中 クリスマスイブだよ！歌って笑って全員集合SP',
+ p('12月24日（木）21:00からLeminoプレミアムで生配信。小津玲奈と鈴木佑捺は体調不良で欠席します。林瑠奈と奥田いろはも欠席と発表されています。')
+ +p('<a href="https://sp.nogizaka46.com/p/news/102536">乃木坂46公式の出演案内</a> ／ <a href="https://lemino.docomo.ne.jp/contents/Y3JpZDovL3BsYWxhLmlwdHZmLmpwL2dyb3VwL2IxMDVhMzY=">Leminoの配信ページ</a>')),
 ('ライブ日程・会場',table(['グループ／公演','日程・会場','準備記事・公式案内'],[
  ('櫻坂46「田村保乃 卒業コンサート」','2027年1月28日（木）・29日（金）／国立代々木競技場 第一体育館','<a href="https://sakurazaka46.com/s/s46/page/ht_graduation_concert" target="_blank" rel="noopener noreferrer">公式特設・チケット案内 ↗</a>'),
  ('日向坂46／ひなくり2026','兵庫11月21～23日、東京12月9～11日、愛知12月22～24日',link('hinatazaka-live-first','会場・限定グッズ')),
@@ -276,6 +279,10 @@ S.update({
 'plus_new':('PLUS公式：ito/oshi第3弾','https://rss-alias.plus.co.jp/news/202610/508o929xx0u0/')})
 S.update({'sakura_goods_1130':('櫻坂46公式：愛MUST BEグッズ通販開始','https://sakurazaka46.com/s/s46/news/detail/G00248'),'nogi_goods_1130':('乃木坂46公式：6期生ツアーグッズ2次販売','https://www.nogizaka46shop.com/information/1048')})
 _new=a('goods-20261116','最新情報','坂道グッズ新着｜乃木坂46の日本武道館公演・櫻坂46 BACKS LIVE!!の会場販売','乃木坂46の2027年カレンダー2次販売・生誕記念グッズと、日向坂46「アーカイブ」の限定生写真特典を紹介。','12月16日〜19日の乃木坂46日本武道館公演と、15日・16日の櫻坂46 BACKS LIVE!!のグッズ販売時間や購入条件をまとめました。',[
+('乃木坂46「2026大感謝キャンペーン」グッズと購入特典',
+ p('12月24日（木）20:00から乃木坂46 OFFICIAL WEB SHOPで販売。対象グッズの購入額が税込2,000円ごとにフォトカード3枚が付きます。全96種からランダムで、税込6,000円以上の購入で絵柄を選べます。選択期限は2027年1月24日（日）23:59です。')
+ +p('税込5,000円ごとに、直筆サイン入りフォトカードの抽選権が1口付きます。送料・決済手数料は特典の対象金額に含まれません。販売期間とお届け予定は商品ページをご確認ください。')
+ +p('<a href="https://www.nogizaka46shop.com/information/1056">公式ストアの特典条件</a> ／ <a href="https://www.nogizaka46shop.com/category/980">対象グッズを見る</a>')),
 ('乃木坂スター誕生！SIX LIVEのグッズ通販とBlu-ray BOX第3巻',
  p('2027年1月16日（土）・17日（日）に有明アリーナで開催する「乃木坂スター誕生！SIX LIVE」のグッズは、日テレポシュレで2026年12月22日（火）13:00〜2027年1月5日（火）13:00に事前販売。公演前配送分には数量上限があります。注文前にお届け予定をご確認ください。')
  +p('<a href="https://nogistarlive.jp/">公演・グッズ公式案内</a> ／ <a href="https://shop.ntv.co.jp/s/nogistar/">日テレポシュレの販売ページ</a>')
@@ -343,10 +350,12 @@ _new=a('goods-20261116','最新情報','坂道グッズ新着｜乃木坂46の�
 for article in (_new, next(x for x in ARTICLES if x['slug']=='events-2026-2027')):
  article.update(date='2026年12月14日', iso='2026-12-14')
 for article in ARTICLES:
- if article['slug'] in ('events-2026-2027','nogizaka-43-meet','hinatazaka-live-first'):
+ if article['slug'] == 'events-2026-2027':
+  article.update(date='2026年12月24日', iso='2026-12-24')
+ elif article['slug'] in ('nogizaka-43-meet','hinatazaka-live-first'):
   article.update(date='2026年12月23日', iso='2026-12-23')
 
-_new.update(date='2026年12月23日', iso='2026-12-23', desc='櫻坂46・日向坂46のリアルミーグリ京都会場の物販、櫻坂46 BACKS LIVE!!記念サクコレくじ、乃木坂46の日本武道館公演の公式グッズを紹介。')
+_new.update(date='2026年12月24日', iso='2026-12-24', desc='櫻坂46・日向坂46のリアルミーグリ京都会場の物販、櫻坂46 BACKS LIVE!!記念サクコレくじ、乃木坂46の日本武道館公演の公式グッズを紹介。')
 ARTICLES.insert(0,_new)
 
 def render(out,page):
